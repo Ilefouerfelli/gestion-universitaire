@@ -1,0 +1,21 @@
+import unittest
+from src.student import create_student
+
+
+class TestCreateStudent(unittest.TestCase):
+    def test_create_student_with_valid_data(self):
+        student = create_student("Ali Ben Salah", "ali@example.com")
+        self.assertEqual(student["name"], "Ali Ben Salah")
+        self.assertEqual(student["email"], "ali@example.com")
+
+    def test_name_is_required(self):
+        with self.assertRaises(ValueError):
+            create_student("", "ali@example.com")
+
+    def test_email_is_required(self):
+        with self.assertRaises(ValueError):
+            create_student("Ali Ben Salah", "")
+
+
+if __name__ == "__main__":
+    unittest.main()
