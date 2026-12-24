@@ -7,6 +7,7 @@ Mini-application utilisée pour pratiquer Git et les stratégies de branchement.
 - Création d'un étudiant
 - Validation des informations
 - Tests unitaires
+- Numéro de téléphone facultatif
 
 ## Exécution des tests
 
