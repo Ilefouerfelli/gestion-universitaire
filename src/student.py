@@ -12,3 +12,10 @@ def create_student(name, email, phone=None):
         "email": normalized_email,
         "phone": phone.strip() if phone and phone.strip() else None
     }
+
+def search_student(students, keyword):
+    """Retourne les étudiants dont le nom contient le mot-clé (casse ignorée)."""
+    if not keyword or not keyword.strip():
+        return []
+    term = keyword.strip().casefold()
+    return [s for s in students if term in s["name"].casefold()]

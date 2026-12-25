@@ -1,5 +1,5 @@
 import unittest
-from src.student import create_student
+from src.student import create_student, search_student
 
 
 class TestCreateStudent(unittest.TestCase):
@@ -34,6 +34,27 @@ class TestCreateStudent(unittest.TestCase):
     def test_blank_phone_is_none(self):
         student = create_student("Ali Ben Salah", "ali@example.com", "   ")
         self.assertIsNone(student["phone"])
+        
+class TestSearchStudent(unittest.TestCase):
+    def setUp(self):
+        self.students = [
+            create_student("Ali Ben Salah", "ali@example.com"),
+            create_student("Sara Trabelsi", "sara@example.com"),
+        ]
+
+    def test_search_with_result(self):
+        result = search_student(self.students, "Sara")
+        self.assertEqual(result, [self.students[1]])
+
+    def test_search_without_result(self):
+        self.assertEqual(search_student(self.students, "Omar"), [])
+
+    def test_search_is_case_insensitive(self):
+        result = search_student(self.students, "ALI")
+        self.assertEqual(result, [self.students[0]])
+
+    def test_search_with_blank_keyword(self):
+        self.assertEqual(search_student(self.students, "   "), [])    
 if __name__ == "__main__":
     unittest.main()
     
