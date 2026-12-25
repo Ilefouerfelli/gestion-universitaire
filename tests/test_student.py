@@ -52,6 +52,9 @@ class TestSearchStudent(unittest.TestCase):
     def test_search_is_case_insensitive(self):
         result = search_student(self.students, "ALI")
         self.assertEqual(result, [self.students[0]])
+
+    def test_search_with_blank_keyword(self):
+        self.assertEqual(search_student(self.students, "   "), [])    
 if __name__ == "__main__":
     unittest.main()
     
